@@ -228,7 +228,7 @@ Then, the first entry for PATH that matches the new switch prefix
 is added at the front of variable `exec-path'."
   (let ((new-bin-dir
          (seq-find
-          (lambda (dir) (string-prefix-p (opam-switch--get-current-switch-prefix-from opam-env) dir))
+          (lambda (dir) (string-prefix-p (car (parse-colon-path (opam-switch--get-current-switch-prefix-from opam-env))) dir))
           (parse-colon-path (cadr (assoc "PATH" opam-env))))))
     (unless new-bin-dir
       (error "No OPAM_SWITCH_PREFIX directory in PATH"))
